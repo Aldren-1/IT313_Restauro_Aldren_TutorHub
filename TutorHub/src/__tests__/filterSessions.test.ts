@@ -1,18 +1,20 @@
-import type { CategoryFilter, TutorSession } from '@/types/tutoring';
+import { calculusSession, dataStructuresSession, technicalWritingSession } from '@/testing/tutorSessionFixtures';
+import { filterSessions } from '@/utils/filterSessions';
 
-export function filterSessions(
-  sessions: readonly TutorSession[],
-  query: string,
-  category: CategoryFilter,
-): TutorSession[] {
-  const normalizedQuery = query.trim().toLowerCase();
+const allSessions = [dataStructuresSession, calculusSession, technicalWritingSession];
 
-  return sessions.filter((session) => {
-    if (category !== 'All' && session.category !== category) return false;
-    if (normalizedQuery === '') return true;
-
-    const matchesSubject = session.subject.toLowerCase().includes(normalizedQuery);
-    const matchesTutor = session.tutor.toLowerCase().includes(normalizedQuery);
-    return matchesSubject || matchesTutor;
+describe('filterSessions', () => {
+  it('matches the subject or tutor name without regard to letter case', () => {
+    expect(filterSessions(allSessions, 'CALCULUS', 'All')).toEqual([calculusSession]);
+    expect(filterSessions(allSessions, 'bea lim', 'All')).toEqual([technicalWritingSession]);
   });
-}
+
+  it('narrows the list by category', () => {
+    expect(filterSessions(allSessions, '', 'Math')).toEqual([calculusSession]);
+  });
+
+  it('combines the search text with the category', () => {
+    expect(filterSessions(allSessions, 'data', 'Math')).toEqual([]);
+    expect(filterSessions(allSessions, 'data', 'Programming')).toEqual([dataStructuresSession]);
+  });
+});
