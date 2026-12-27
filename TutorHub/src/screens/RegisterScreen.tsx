@@ -84,7 +84,7 @@ export function RegisterScreen({ navigation }: RegisterScreenProps) {
 }
 
 const styles = StyleSheet.create({
-  flex: { flex: 1, backgroundColor: colors.background },a
+  flex: { flex: 1, backgroundColor: colors.background },
   content: { padding: 24, gap: 4 },
   title: { fontSize: 26, fontWeight: '800', color: colors.navy, marginBottom: 24 },
   submitError: { color: colors.danger, fontSize: 14, marginBottom: 12 },

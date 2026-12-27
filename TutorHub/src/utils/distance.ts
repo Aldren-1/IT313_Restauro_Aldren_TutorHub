@@ -1,24 +1,23 @@
-import { distanceM } from '@/utils/distance';
+const EARTH_RADIUS_METERS = 6_371_000;
 
-const labCoordinates = { latitude: 8.4542, longitude: 124.6319 };
+export type Coordinates = {
+  latitude: number;
+  longitude: number;
+};
 
-describe('distanceM', () => {
-  it('is zero for the same point', () => {
-    expect(distanceM(labCoordinates, labCoordinates)).toBe(0);
-  });
+function toRadians(degrees: number): number {
+  return (degrees * Math.PI) / 180;
+}
 
-  it('measures one degree of latitude as about 111 km', () => {
-    const oneDegreeNorth = { latitude: labCoordinates.latitude + 1, longitude: labCoordinates.longitude };
+export function distanceM(from: Coordinates, to: Coordinates): number {
+  const latitudeDelta = toRadians(to.latitude - from.latitude);
+  const longitudeDelta = toRadians(to.longitude - from.longitude);
 
-    const metersApart = distanceM(labCoordinates, oneDegreeNorth);
+  const haversine =
+    Math.sin(latitudeDelta / 2) ** 2 +
+    Math.cos(toRadians(from.latitude)) *
+      Math.cos(toRadians(to.latitude)) *
+      Math.sin(longitudeDelta / 2) ** 2;
 
-    expect(metersApart).toBeGreaterThan(111_000);
-    expect(metersApart).toBeLessThan(111_400);
-  });
-
-  it('puts a point 0.001 degrees away inside the 200 m check-in radius', () => {
-    const nearbyPoint = { latitude: labCoordinates.latitude + 0.001, longitude: labCoordinates.longitude };
-
-    expect(distanceM(labCoordinates, nearbyPoint)).toBeLessThan(200);
-  });
-});
+  return 2 * EARTH_RADIUS_METERS * Math.asin(Math.sqrt(haversine));
+}
