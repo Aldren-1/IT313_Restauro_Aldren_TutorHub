@@ -33,7 +33,6 @@ export function StatusView({ kind, message, onRetry }: StatusViewProps) {
     </View>
   );
 }
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
