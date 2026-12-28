@@ -12,7 +12,6 @@ function toRadians(degrees: number): number {
 export function distanceM(from: Coordinates, to: Coordinates): number {
   const latitudeDelta = toRadians(to.latitude - from.latitude);
   const longitudeDelta = toRadians(to.longitude - from.longitude);
-
   const haversine =
     Math.sin(latitudeDelta / 2) ** 2 +
     Math.cos(toRadians(from.latitude)) *
