@@ -10,7 +10,6 @@ import type { AuthStackParamList } from '@/navigation/types';
 import { validateEmail, validatePassword, validatePasswordMatch } from '@/utils/validation';
 
 type RegisterScreenProps = NativeStackScreenProps<AuthStackParamList, 'Register'>;
-
 export function RegisterScreen({ navigation }: RegisterScreenProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

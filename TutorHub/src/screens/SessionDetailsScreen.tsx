@@ -114,7 +114,6 @@ export function SessionDetailsScreen({ route, navigation }: SessionDetailsScreen
         <Text style={styles.infoLabel}>Seats</Text>
         <Text style={styles.infoValue}>{session.seats}</Text>
       </View>
-
       <Text style={styles.description}>{session.description}</Text>
 
       {renderActions()}
