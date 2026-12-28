@@ -21,7 +21,6 @@ export function useProfilePhoto() {
     },
     [setPhotoUri],
   );
-
   const handleChoosePhoto = useCallback(async () => {
     try {
       applyPhotoResult(await chooseProfilePhoto());
