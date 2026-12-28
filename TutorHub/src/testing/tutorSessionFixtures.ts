@@ -31,7 +31,6 @@ export const calculusSession = buildTutorSession({
   room: 'Science Hall, Room 201',
   color: '#7C3AED',
 });
-
 export const technicalWritingSession = buildTutorSession({
   id: 5,
   subject: 'Technical Writing',
