@@ -6,7 +6,6 @@ import { useProfileStore } from '@/store/useProfileStore';
 function areStoresHydrated(): boolean {
   return useFilterStore.persist.hasHydrated() && useProfileStore.persist.hasHydrated();
 }
-
 export function useStoresHydrated(): boolean {
   const [isHydrated, setIsHydrated] = useState(areStoresHydrated);
 

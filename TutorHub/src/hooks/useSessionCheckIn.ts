@@ -11,7 +11,6 @@ import { alertPermissionProblem } from '@/utils/permissionAlert';
 export function useSessionCheckIn(session: TutorSession, booking: Booking | undefined) {
   const checkInBooking = useCheckInBooking();
   const [isLocating, setIsLocating] = useState(false);
-
   const handleCheckIn = useCallback(async () => {
     if (!booking) return;
 
