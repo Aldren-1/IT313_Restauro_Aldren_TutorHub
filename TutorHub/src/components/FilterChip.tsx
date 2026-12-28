@@ -20,7 +20,6 @@ export function FilterChip({ label, selected, onPress }: FilterChipProps) {
     </Pressable>
   );
 }
-
 const styles = StyleSheet.create({
   chip: {
     paddingHorizontal: 14,
