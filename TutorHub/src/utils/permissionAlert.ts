@@ -15,6 +15,5 @@ export function alertPermissionProblem(featureLabel: string, outcome: 'denied' |
     ]);
     return;
   }
-
   Alert.alert(title, 'TutorHub needs this permission for the feature. Tap the button again to allow it.');
 }

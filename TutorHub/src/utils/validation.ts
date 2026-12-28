@@ -12,7 +12,6 @@ export function validateTopic(topic: string): string | null {
   if (topic.trim().length >= MIN_TOPIC_LENGTH) return null;
   return `Topic must be at least ${MIN_TOPIC_LENGTH} characters.`;
 }
-
 export function validateEmail(email: string): string | null {
   if (EMAIL_PATTERN.test(email.trim())) return null;
   return 'Enter a valid email address.';
